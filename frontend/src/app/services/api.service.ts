@@ -24,7 +24,9 @@ export interface Application {
 
 @Injectable({ providedIn: 'root' })
 export class ApiService {
-  private base = 'http://localhost:5000/api';
+  private base = (typeof window !== 'undefined' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1')
+    ? 'https://jobconnect-1odl.onrender.com/api'
+    : 'http://localhost:5000/api';
   constructor(private http: HttpClient) {}
 
   jobs(search = '', category = ''): Observable<Job[]> {
