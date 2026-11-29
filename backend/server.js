@@ -9,8 +9,12 @@ const jobRoutes = require('./routes/jobs');
 const applicationRoutes = require('./routes/applications');
 const adminRoutes = require('./routes/admin');
 
+// Set fallback environment variables if not provided
+process.env.JWT_SECRET = process.env.JWT_SECRET || 'jobconnect_super_secret_jwt_key_2026_x89f';
+const mongoUri = process.env.MONGODB_URI || 'mongodb+srv://bhavanapoliparthi16_db_user:rQuPn4wVASL2aYEz@cluster0.4z3ilgz.mongodb.net/jobconnect?retryWrites=true&w=majority';
+
 const app = express();
-app.use(cors({ origin: ['http://localhost:4200', 'http://127.0.0.1:4200'] }));
+app.use(cors({ origin: true, credentials: true }));
 app.use(express.json({ limit: '1mb' }));
 
 app.get('/api/health', (req, res) => res.json({ status: 'ok', service: 'JobConnect API' }));
@@ -29,9 +33,9 @@ app.use((err, req, res, next) => {
 
 const port = Number(process.env.PORT || 5000);
 async function start() {
-  if (!process.env.MONGODB_URI || !process.env.JWT_SECRET) throw new Error('Set MONGODB_URI and JWT_SECRET in backend/.env');
-  await mongoose.connect(process.env.MONGODB_URI);
-  console.log('Connected to MongoDB');
+  console.log(`Starting JobConnect API on port ${port}...`);
+  await mongoose.connect(mongoUri);
+  console.log('Connected to MongoDB successfully!');
   if (process.env.ADMIN_EMAIL && process.env.ADMIN_PASSWORD) {
     const email = process.env.ADMIN_EMAIL.toLowerCase().trim();
     const exists = await User.findOne({ email });
@@ -45,6 +49,9 @@ async function start() {
       console.log(`Existing account promoted to admin: ${email}`);
     }
   }
-  app.listen(port, () => console.log(`JobConnect API running at http://localhost:${port}`));
+  app.listen(port, '0.0.0.0', () => console.log(`JobConnect API running on port ${port}`));
 }
-start().catch(err => { console.error('Startup failed:', err.message); process.exit(1); });
+start().catch(err => {
+  console.error('Startup failed:', err);
+  process.exit(1);
+});
