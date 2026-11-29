@@ -13,10 +13,7 @@ const jobs = [
 
 async function run() {
   if (!process.env.MONGODB_URI) throw new Error('Set MONGODB_URI in backend/.env first.');
-  await mongoose.connect(process.env.MONGODB_URI, {
-    tls: true,
-    tlsAllowInvalidCertificates: true
-  });
+  await mongoose.connect(process.env.MONGODB_URI);
   const count = await Job.countDocuments();
   if (count === 0) {
     await Job.insertMany(jobs);

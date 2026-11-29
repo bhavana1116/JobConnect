@@ -30,10 +30,7 @@ app.use((err, req, res, next) => {
 const port = Number(process.env.PORT || 5000);
 async function start() {
   if (!process.env.MONGODB_URI || !process.env.JWT_SECRET) throw new Error('Set MONGODB_URI and JWT_SECRET in backend/.env');
-  await mongoose.connect(process.env.MONGODB_URI, {
-    tls: true,
-    tlsAllowInvalidCertificates: true
-  });
+  await mongoose.connect(process.env.MONGODB_URI);
   console.log('Connected to MongoDB');
   if (process.env.ADMIN_EMAIL && process.env.ADMIN_PASSWORD) {
     const email = process.env.ADMIN_EMAIL.toLowerCase().trim();
