@@ -34,8 +34,36 @@ app.use((err, req, res, next) => {
 const port = Number(process.env.PORT || 5000);
 async function start() {
   console.log(`Starting JobConnect API on port ${port}...`);
-  await mongoose.connect(mongoUri);
-  console.log('Connected to MongoDB successfully!');
+  console.log(`Node version: ${process.version}`);
+
+  const uris = [
+    process.env.MONGODB_URI,
+    'mongodb+srv://bhavanapoliparthi16_db_user:rQuPn4wVASL2aYEz@cluster0.4z3ilgz.mongodb.net/jobconnect?retryWrites=true&w=majority',
+    'mongodb://bhavanapoliparthi16_db_user:rQuPn4wVASL2aYEz@ac-90s2ofq-shard-00-00.4z3ilgz.mongodb.net:27017,ac-90s2ofq-shard-00-01.4z3ilgz.mongodb.net:27017,ac-90s2ofq-shard-00-02.4z3ilgz.mongodb.net:27017/jobconnect?ssl=true&replicaSet=atlas-pyr54i-shard-0&authSource=admin&retryWrites=true&w=majority'
+  ].filter(Boolean);
+
+  let connected = false;
+  for (let i = 0; i < uris.length; i++) {
+    try {
+      console.log(`Attempting MongoDB connection (${i + 1}/${uris.length})...`);
+      await mongoose.connect(uris[i], {
+        serverSelectionTimeoutMS: 8000,
+        tls: true,
+        tlsAllowInvalidCertificates: true
+      });
+      console.log('Connected to MongoDB successfully!');
+      connected = true;
+      break;
+    } catch (e) {
+      console.log(`Connection attempt ${i + 1} failed: ${e.message}`);
+    }
+  }
+
+  if (!connected) {
+    console.log('Could not connect to MongoDB after trying all URIs.');
+    process.exit(1);
+  }
+
   if (process.env.ADMIN_EMAIL && process.env.ADMIN_PASSWORD) {
     const email = process.env.ADMIN_EMAIL.toLowerCase().trim();
     const exists = await User.findOne({ email });
