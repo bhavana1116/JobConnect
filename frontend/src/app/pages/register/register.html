@@ -1,0 +1,36 @@
+<section class="form-page">
+  <div class="container">
+    <form class="form-card" (ngSubmit)="submit()">
+      <div class="auth-header">
+        <span class="eyebrow">START YOUR JOURNEY</span>
+        <h1>Create Free Account</h1>
+        <p class="muted">Join thousands of candidates finding top careers.</p>
+      </div>
+
+      <div class="error" *ngIf="error">{{ error }}</div>
+
+      <div class="field">
+        <label for="name">Full Name</label>
+        <input id="name" name="name" type="text" [(ngModel)]="name" placeholder="Alex Johnson" required autocomplete="name">
+      </div>
+
+      <div class="field">
+        <label for="email">Email Address</label>
+        <input id="email" name="email" type="email" [(ngModel)]="email" placeholder="alex@domain.com" required autocomplete="email">
+      </div>
+
+      <div class="field">
+        <label for="password">Create Password</label>
+        <input id="password" name="password" type="password" [(ngModel)]="password" placeholder="At least 6 characters" required minlength="6" autocomplete="new-password">
+      </div>
+
+      <button class="btn btn-primary" type="submit" [disabled]="loading">
+        {{ loading ? 'Creating Account...' : 'Get Started' }}
+      </button>
+
+      <div class="auth-footer-prompt">
+        <p class="muted small">Already have an account? <a class="inline-link" routerLink="/login">Sign in</a></p>
+      </div>
+    </form>
+  </div>
+</section>

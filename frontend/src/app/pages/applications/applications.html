@@ -1,0 +1,60 @@
+<section class="section">
+  <div class="container">
+    <div class="page-header-block">
+      <span class="eyebrow">YOUR SUBMISSIONS</span>
+      <h1 class="section-title">Application <span>Status</span></h1>
+      <p class="muted">Track all your submitted job applications and their review stages in real-time.</p>
+    </div>
+
+    <div class="loading" *ngIf="loading">
+      <div class="spinner"></div>
+      <p style="margin-top: 14px;">Retrieving your applications...</p>
+    </div>
+
+    <div class="error" *ngIf="error">{{ error }}</div>
+
+    <div class="table-wrap panel" *ngIf="!loading && !error && applications.length > 0">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Target Position</th>
+            <th>Company</th>
+            <th>Submission Date</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of applications">
+            <td>
+              <strong style="color: var(--text-main);">{{ item.job.title }}</strong>
+            </td>
+            <td>
+              <span class="muted">{{ item.job.company }}</span>
+            </td>
+            <td>
+              <span class="small muted">{{ item.createdAt | date:'mediumDate' }}</span>
+            </td>
+            <td>
+              <span class="status-badge" [ngClass]="item.status.toLowerCase()">
+                {{ item.status }}
+              </span>
+            </td>
+            <td>
+              <a class="inline-link" [routerLink]="['/jobs', item.job._id]">
+                View Posting →
+              </a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="empty-state" *ngIf="!loading && applications.length === 0">
+      <div class="icon-circle" style="margin: 0 auto 16px; background: #eef2ff;">📂</div>
+      <h3>No applications submitted yet</h3>
+      <p class="muted" style="margin-top: 8px;">Explore open positions and submit your first application today.</p>
+      <a routerLink="/jobs" class="btn btn-primary" style="margin-top: 20px;">Browse Available Jobs</a>
+    </div>
+  </div>
+</section>

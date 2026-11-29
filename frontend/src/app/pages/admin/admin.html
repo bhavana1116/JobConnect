@@ -1,0 +1,166 @@
+<section class="section">
+  <div class="container">
+    <div class="page-header-block">
+      <span class="eyebrow">ADMINISTRATIVE CONSOLE</span>
+      <h1 class="section-title">Admin <span>Portal</span></h1>
+      <p class="muted">Publish open job opportunities and evaluate candidate application workflows.</p>
+    </div>
+
+    <div class="error" *ngIf="error">
+      {{ error }} 
+      <a routerLink="/login" class="inline-link" style="margin-left: 8px;">Go to login</a>
+    </div>
+    <div class="notice" *ngIf="message">{{ message }}</div>
+
+    <div class="loading" *ngIf="loading">
+      <div class="spinner"></div>
+      <p style="margin-top: 14px;">Loading portal data...</p>
+    </div>
+
+    <div *ngIf="auth.isAdmin && !loading">
+      <div class="admin-grid">
+        <!-- Post Job Card -->
+        <form class="panel admin-form" (ngSubmit)="create()">
+          <h2 style="font-size: 20px; font-weight: 700;">Post New Opportunity</h2>
+          <p class="muted small" style="margin-bottom: 20px;">List a verified role for candidates to explore.</p>
+
+          <div class="field">
+            <label>Job Title</label>
+            <input name="title" [(ngModel)]="form.title" placeholder="e.g. Lead Frontend Architect" required>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label>Company</label>
+              <input name="company" [(ngModel)]="form.company" placeholder="e.g. Stripe" required>
+            </div>
+            <div class="field">
+              <label>Location</label>
+              <input name="location" [(ngModel)]="form.location" placeholder="e.g. Remote / Bangalore" required>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label>Employment Type</label>
+              <select name="type" [(ngModel)]="form.type">
+                <option>Full-time</option>
+                <option>Part-time</option>
+                <option>Internship</option>
+                <option>Contract</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Compensation</label>
+              <input name="salary" [(ngModel)]="form.salary" placeholder="e.g. ₹15–20 LPA" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Category</label>
+            <select name="category" [(ngModel)]="form.category">
+              <option>Engineering</option>
+              <option>Design</option>
+              <option>Marketing</option>
+              <option>Data Science</option>
+              <option>Business</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Role Description</label>
+            <textarea name="description" rows="4" [(ngModel)]="form.description" placeholder="Summarize role objectives and expectations..." required></textarea>
+          </div>
+
+          <div class="field">
+            <label>Key Requirements (comma separated)</label>
+            <input name="requirements" [(ngModel)]="requirementText" placeholder="Angular, TypeScript, Docker, REST APIs">
+          </div>
+
+          <button class="btn btn-primary" style="width: 100%; margin-top: 14px;" type="submit">
+            Publish Opportunity
+          </button>
+        </form>
+
+        <!-- Managed Listings -->
+        <div class="panel">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+            <h2 style="font-size: 20px; font-weight: 700;">Live Postings</h2>
+            <span class="pill">{{ jobs.length }} Active</span>
+          </div>
+
+          <div class="admin-job-list">
+            <div *ngFor="let job of jobs" class="admin-job-item">
+              <div>
+                <strong style="color: var(--text-main); font-size: 15px;">{{ job.title }}</strong>
+                <div class="company" style="margin-top: 4px;">{{ job.company }} • {{ job.location }}</div>
+              </div>
+              <button class="btn btn-danger btn-sm" (click)="remove(job)">Remove</button>
+            </div>
+          </div>
+
+          <p class="muted small" *ngIf="jobs.length === 0" style="padding: 24px 0; text-align: center;">
+            No job listings yet. Use the form on the left to post one!
+          </p>
+        </div>
+      </div>
+
+      <!-- Applicant Review -->
+      <div class="panel" style="margin-top: 32px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+          <div>
+            <h2 style="font-size: 20px; font-weight: 700;">Review Applicant Submissions</h2>
+            <p class="muted small">Evaluate candidates and update status in real-time.</p>
+          </div>
+          <span class="pill">{{ applications.length }} Submissions</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Applicant Profile</th>
+                <th>Target Position</th>
+                <th>Current Status</th>
+                <th>Decision Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let a of applications">
+                <td>
+                  <strong>{{ $any(a).applicant?.name || 'Applicant' }}</strong>
+                  <br>
+                  <span class="muted small">{{ $any(a).applicant?.email }}</span>
+                </td>
+                <td>
+                  <strong>{{ a.job.title }}</strong>
+                  <div class="small muted">{{ a.job.company }}</div>
+                </td>
+                <td>
+                  <span class="status-badge" [ngClass]="a.status.toLowerCase()">
+                    {{ a.status }}
+                  </span>
+                </td>
+                <td>
+                  <select class="status-select" [ngModel]="a.status" [ngModelOptions]="{standalone:true}" (ngModelChange)="status(a._id, $event)">
+                    <option>Pending</option>
+                    <option>Reviewed</option>
+                    <option>Shortlisted</option>
+                    <option>Rejected</option>
+                    <option>Accepted</option>
+                  </select>
+                </td>
+              </tr>
+              <tr *ngIf="applications.length === 0">
+                <td colspan="4" style="text-align: center; padding: 32px; color: var(--text-muted);">
+                  No candidate applications received yet.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

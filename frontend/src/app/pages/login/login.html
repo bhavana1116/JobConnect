@@ -1,0 +1,31 @@
+<section class="form-page">
+  <div class="container">
+    <form class="form-card" (ngSubmit)="submit()">
+      <div class="auth-header">
+        <span class="eyebrow">WELCOME BACK</span>
+        <h1>Sign In to JobConnect</h1>
+        <p class="muted">Access your personalized job matches and tracking dashboard.</p>
+      </div>
+
+      <div class="error" *ngIf="error">{{ error }}</div>
+
+      <div class="field">
+        <label for="email">Work or Personal Email</label>
+        <input id="email" name="email" type="email" [(ngModel)]="email" placeholder="name@domain.com" required autocomplete="email">
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" [(ngModel)]="password" placeholder="••••••••" required minlength="6" autocomplete="current-password">
+      </div>
+
+      <button class="btn btn-primary" type="submit" [disabled]="loading">
+        {{ loading ? 'Authenticating...' : 'Sign In to Account' }}
+      </button>
+
+      <div class="auth-footer-prompt">
+        <p class="muted small">New to JobConnect? <a class="inline-link" routerLink="/register">Create an account</a></p>
+      </div>
+    </form>
+  </div>
+</section>

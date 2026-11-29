@@ -1,0 +1,80 @@
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" routerLink="/">
+      <div class="brand-mark">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+          <rect width="20" height="14" x="2" y="6" rx="2"></rect>
+        </svg>
+      </div>
+      <span>Job<span class="gradient-text">Connect</span></span>
+    </a>
+
+    <nav aria-label="Main navigation">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Home</a>
+      <a routerLink="/jobs" routerLinkActive="active">Explore Jobs</a>
+      <a *ngIf="auth.isLoggedIn" routerLink="/applications" routerLinkActive="active">My Applications</a>
+      <a *ngIf="auth.isAdmin" routerLink="/admin" routerLinkActive="active" class="nav-admin">
+        <span class="admin-dot"></span> Admin Portal
+      </a>
+    </nav>
+
+    <div class="header-actions">
+      <ng-container *ngIf="!auth.isLoggedIn">
+        <a class="btn btn-ghost" routerLink="/login">Sign In</a>
+        <a class="btn btn-primary" routerLink="/register">Get Started</a>
+      </ng-container>
+
+      <ng-container *ngIf="auth.isLoggedIn">
+        <div class="user-pill">
+          <span class="user-avatar">{{ auth.user?.name?.charAt(0) || 'U' }}</span>
+          <span class="user-name">{{ auth.user?.name }}</span>
+        </div>
+        <button class="btn btn-secondary btn-sm" (click)="logout()">Sign Out</button>
+      </ng-container>
+    </div>
+  </div>
+</header>
+
+<main class="page-shell">
+  <router-outlet />
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-col brand-col">
+      <a class="brand" routerLink="/">
+        <div class="brand-mark">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+            <rect width="20" height="14" x="2" y="6" rx="2"></rect>
+          </svg>
+        </div>
+        <span>Job<span class="gradient-text">Connect</span></span>
+      </a>
+      <p class="footer-tagline">Empowering talents to find fulfilling careers and companies to build exceptional teams.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>For Job Seekers</h4>
+      <a routerLink="/jobs">Browse All Jobs</a>
+      <a routerLink="/jobs">Technology Roles</a>
+      <a routerLink="/jobs">Remote Work</a>
+      <a routerLink="/applications" *ngIf="auth.isLoggedIn">Track Applications</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Employers & Admin</h4>
+      <a routerLink="/admin" *ngIf="auth.isAdmin">Post a Job</a>
+      <a routerLink="/admin" *ngIf="auth.isAdmin">Review Applicants</a>
+      <a routerLink="/login" *ngIf="!auth.isLoggedIn">Employer Login</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <small>© 2026 JobConnect Portal. Designed for modern careers.</small>
+    <div class="footer-badges">
+      <span class="secure-badge">🔒 Secure Platform</span>
+    </div>
+  </div>
+</footer>

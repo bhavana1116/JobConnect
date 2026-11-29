@@ -1,0 +1,171 @@
+<section class="hero-section">
+  <div class="container hero-grid">
+    <div class="hero-content">
+      <div class="badge-pill">
+        <span class="badge-dot"></span> Over 1,000+ verified career opportunities
+      </div>
+      <h1 class="hero-title">
+        Discover careers that match your <span class="gradient-text">ambition.</span>
+      </h1>
+      <p class="hero-subtitle">
+        Find top tech jobs, internships, and remote roles from leading high-growth companies. Take your next leap today.
+      </p>
+
+      <form class="search-box-card" (ngSubmit)="goSearch()">
+        <div class="search-input-group">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input name="q" [(ngModel)]="searchText" placeholder="Job title, keywords, or company..." aria-label="Job search">
+        </div>
+        <button class="btn btn-primary btn-search" type="submit">
+          <span>Search Roles</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14"></path>
+            <path d="m12 5 7 7-7 7"></path>
+          </svg>
+        </button>
+      </form>
+
+      <div class="trending-tags">
+        <span class="trending-label">Popular:</span>
+        <a routerLink="/jobs" class="tag-chip">Frontend</a>
+        <a routerLink="/jobs" class="tag-chip">Full Stack</a>
+        <a routerLink="/jobs" class="tag-chip">Remote</a>
+        <a routerLink="/jobs" class="tag-chip">Design</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="floating-stat-card card-top">
+        <div class="icon-circle icon-green">⚡</div>
+        <div>
+          <span class="stat-number">98%</span>
+          <span class="stat-caption">Interview Response Rate</span>
+        </div>
+      </div>
+
+      <div class="main-preview-card">
+        <div class="card-header-badge">
+          <span class="pill-green">Active Hiring</span>
+          <span class="time-ago">Just now</span>
+        </div>
+        <h3>Senior Full Stack Engineer</h3>
+        <p class="preview-company">CloudScale Systems • Bangalore / Remote</p>
+        <div class="preview-tags">
+          <span>₹18–24 LPA</span>
+          <span>Full-time</span>
+          <span>Angular / Node</span>
+        </div>
+        <div class="preview-footer">
+          <div class="applicant-stack">
+            <div class="avatar-mini">A</div>
+            <div class="avatar-mini">R</div>
+            <div class="avatar-mini">S</div>
+            <span class="stack-text">+14 applicants</span>
+          </div>
+          <a routerLink="/jobs" class="btn btn-secondary btn-sm">Explore</a>
+        </div>
+      </div>
+
+      <div class="floating-stat-card card-bottom">
+        <div class="icon-circle icon-indigo">💼</div>
+        <div>
+          <span class="stat-number">250+</span>
+          <span class="stat-caption">Companies Partnered</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats Showcase -->
+<section class="metrics-bar">
+  <div class="container metrics-grid">
+    <div class="metric-item">
+      <div class="metric-val">12,000+</div>
+      <div class="metric-lbl">Monthly Active Job Seekers</div>
+    </div>
+    <div class="metric-divider"></div>
+    <div class="metric-item">
+      <div class="metric-val">3,500+</div>
+      <div class="metric-lbl">Verified Positions Posted</div>
+    </div>
+    <div class="metric-divider"></div>
+    <div class="metric-item">
+      <div class="metric-val">4.9 / 5</div>
+      <div class="metric-lbl">Candidate Satisfaction</div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Jobs -->
+<section class="section">
+  <div class="container">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">FEATURED LISTINGS</span>
+        <h2 class="section-title">Latest <span>Opportunities</span></h2>
+        <p class="muted">Handpicked jobs from verified employers ready to interview.</p>
+      </div>
+      <a class="btn btn-secondary" routerLink="/jobs">View all listings →</a>
+    </div>
+
+    <div *ngIf="loading" class="loading">
+      <div class="spinner"></div>
+      <p style="margin-top: 14px;">Fetching live opportunities...</p>
+    </div>
+
+    <div class="job-grid" *ngIf="!loading">
+      <article class="job-card" *ngFor="let job of jobs">
+        <div class="job-card-top">
+          <div class="company-logo">{{ job.company.charAt(0) }}</div>
+          <div>
+            <span class="pill">{{ job.type }}</span>
+            <span class="category-chip">{{ job.category }}</span>
+          </div>
+        </div>
+
+        <h3>{{ job.title }}</h3>
+        <div class="company">{{ job.company }}</div>
+
+        <div class="job-meta">
+          <span>📍 {{ job.location }}</span>
+          <span>💰 {{ job.salary }}</span>
+        </div>
+
+        <p class="muted small description-clamp">
+          {{ job.description }}
+        </p>
+
+        <div class="bottom">
+          <span class="small muted">{{ job.requirements.length || 0 }} skills required</span>
+          <a class="inline-link" [routerLink]="['/jobs', job._id]">
+            View Role →
+          </a>
+        </div>
+      </article>
+
+      <div class="empty-state" *ngIf="jobs.length === 0">
+        <h3>No jobs posted yet</h3>
+        <p class="muted" style="margin-top: 8px;">Start the backend with <code>npm run dev</code> to load jobs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Call to action -->
+<section class="container cta-section">
+  <div class="cta-banner">
+    <div class="cta-content">
+      <span class="eyebrow" style="color: #cbd5e1;">HIRING OR LOOKING FOR WORK?</span>
+      <h2>Accelerate your career trajectory today.</h2>
+      <p>Join thousands of professionals finding meaningful work every single week.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn-primary" routerLink="/jobs">Explore All Jobs</a>
+      <a class="btn btn-secondary" routerLink="/register">Create Free Profile</a>
+    </div>
+  </div>
+</section>

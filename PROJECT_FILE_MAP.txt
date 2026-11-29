@@ -1,0 +1,36 @@
+FRONTEND FILES TO COPY
+src/main.ts
+src/styles.css
+src/app/app.ts
+src/app/app.html
+src/app/app.css
+src/app/app.routes.ts
+src/app/services/api.service.ts
+src/app/services/auth.service.ts
+src/app/pages/home/home.ts
+src/app/pages/home/home.html
+src/app/pages/jobs/jobs.ts
+src/app/pages/jobs/jobs.html
+src/app/pages/job-detail/job-detail.ts
+src/app/pages/job-detail/job-detail.html
+src/app/pages/login/login.ts
+src/app/pages/login/login.html
+src/app/pages/register/register.ts
+src/app/pages/register/register.html
+src/app/pages/applications/applications.ts
+src/app/pages/applications/applications.html
+src/app/pages/admin/admin.ts
+src/app/pages/admin/admin.html
+
+BACKEND FILES
+backend/server.js
+backend/seed.js
+backend/.env.example
+backend/models/User.js
+backend/models/Job.js
+backend/models/Application.js
+backend/middleware/auth.js
+backend/routes/auth.js
+backend/routes/jobs.js
+backend/routes/applications.js
+backend/routes/admin.js

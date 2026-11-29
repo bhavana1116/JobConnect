@@ -1,0 +1,79 @@
+<section class="section">
+  <div class="container">
+    <div class="page-header-block">
+      <span class="eyebrow">BROWSE OPPORTUNITIES</span>
+      <h1 class="section-title">Explore <span>Open Roles</span></h1>
+      <p class="muted">Find your dream role across engineering, design, marketing, and leadership.</p>
+    </div>
+
+    <!-- Filter & Search Toolbar -->
+    <div class="filter-panel">
+      <div class="filter-search-box">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input [(ngModel)]="search" (keyup.enter)="load()" placeholder="Search title, keywords, tech stack, or location..." aria-label="Search jobs">
+      </div>
+
+      <div class="filter-dropdown-group">
+        <select [(ngModel)]="category" (change)="load()" aria-label="Job category">
+          <option *ngFor="let c of categories" [value]="c">{{ c === 'All' ? 'All Categories' : c }}</option>
+        </select>
+        <button class="btn btn-primary" (click)="load()">Search</button>
+        <button class="btn btn-secondary" (click)="search='';category='All';load()">Reset</button>
+      </div>
+    </div>
+
+    <div class="results-meta" *ngIf="!loading">
+      <span>Showing <strong>{{ jobs.length }}</strong> positions</span>
+    </div>
+
+    <div class="loading" *ngIf="loading">
+      <div class="spinner"></div>
+      <p style="margin-top: 14px;">Loading positions...</p>
+    </div>
+
+    <div class="error" *ngIf="error">{{ error }}</div>
+
+    <div class="job-grid" *ngIf="!loading && !error">
+      <article class="job-card" *ngFor="let job of jobs">
+        <div class="job-card-top">
+          <div class="company-logo">{{ job.company.charAt(0) }}</div>
+          <div>
+            <span class="pill">{{ job.type }}</span>
+            <span class="category-chip">{{ job.category }}</span>
+          </div>
+        </div>
+
+        <h3>{{ job.title }}</h3>
+        <div class="company">{{ job.company }}</div>
+
+        <div class="job-meta">
+          <span>📍 {{ job.location }}</span>
+          <span>💰 {{ job.salary }}</span>
+        </div>
+
+        <p class="muted small description-clamp">{{ job.description }}</p>
+
+        <div class="skills-preview" *ngIf="job.requirements && job.requirements.length">
+          <span class="skill-tag" *ngFor="let req of job.requirements.slice(0, 3)">{{ req }}</span>
+          <span class="skill-tag-more" *ngIf="job.requirements.length > 3">+{{ job.requirements.length - 3 }}</span>
+        </div>
+
+        <div class="bottom">
+          <span class="small muted">Added recently</span>
+          <a class="btn btn-primary btn-sm" [routerLink]="['/jobs', job._id]">
+            Details & Apply
+          </a>
+        </div>
+      </article>
+
+      <div class="empty-state" *ngIf="jobs.length === 0">
+        <h3>No matching jobs found</h3>
+        <p class="muted" style="margin-top: 8px;">Try adjusting your search criteria or resetting filters.</p>
+        <button class="btn btn-secondary" style="margin-top: 16px;" (click)="search='';category='All';load()">Clear Filters</button>
+      </div>
+    </div>
+  </div>
+</section>
